@@ -27,6 +27,11 @@
     border-top: 1px solid #3c3c3c;
     color: #c9c9c9;
     font-size: 13.5px !important;
+}
+
+#adms-madnezz .tab-content[data-content="magias"],
+#adms-madnezz .tab-content[data-content="habilidades"],
+#adms-madnezz .tab-content[data-content="inventario"] {
     white-space: pre-line;
 }
 
@@ -108,6 +113,7 @@
 
 #adms-madnezz .controle-recurso .lancamento {
     line-height: 1.8;
+    white-space: pre-line;
 }
 
 
