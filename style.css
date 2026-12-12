@@ -24,7 +24,7 @@
     display: none;
     padding: 20px;
     border-top: 1px solid #3c3c3c;
-    white-space: pre-line;
+    white-space: normal;
     color: #c9c9c9;
     font-size: 13.5px !important;
 }
