@@ -25,9 +25,9 @@
     display: none;
     padding: 20px;
     border-top: 1px solid #3c3c3c;
-    white-space: pre-line;
     color: #c9c9c9;
     font-size: 13.5px !important;
+    white-space: pre-line;
 }
 
 #adms-madnezz .tab-content.active {
@@ -64,10 +64,6 @@
 #adms-madnezz .tab-content b {
     color: var(--cor-grupo);
     font-weight: bold;
-}
-
-#adms-madnezz .tab-content.informacoes {
-    white-space: pre-line !important;
 }
 
 #adms-madnezz .gridded {
