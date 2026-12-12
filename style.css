@@ -108,12 +108,8 @@
 
 #adms-madnezz .controle-recurso .lancamento {
     line-height: 1.8;
-    white-space: pre-line;
 }
 
-#adms-madnezz .controle-recurso .resultado {
-    white-space: pre-line;
-}
 
 #adms-madnezz .controle-recurso .resultado > div {
     line-height: 1.5;
