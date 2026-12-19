@@ -39,7 +39,7 @@
 #adms-madnezz .tab-content[data-content^="magias"],
 #adms-madnezz .tab-content[data-content^="habilidades"],
 #adms-madnezz .tab-content[data-content^="inventario"] {
-    white-space: pre-line;
+    white-space: pre-wrap;
 }
 
 /* QUEBRAS DE LINHA NAS ABAS TEXTUAIS */
