@@ -1,4 +1,7 @@
+
 /* CÓDIGO CRIADO PARA USO EXCLUSIVO PARA FÓRUM MADNEZZ */
+
+/* ESTRUTURA DAS ABAS */
 
 #adms-madnezz .tab-container {
     display: flex;
@@ -33,6 +36,16 @@
     display: block;
 }
 
+/* QUEBRAS DE LINHA NAS ABAS TEXTUAIS */
+
+#adms-madnezz .tab-content[data-content^="magias"],
+#adms-madnezz .tab-content[data-content^="habilidades"],
+#adms-madnezz .tab-content[data-content^="inventario"] {
+    white-space: pre-line;
+}
+
+/* ELEMENTOS DE TEXTO */
+
 #adms-madnezz .tab-content x {
     padding: 7px;
     border: 1px solid #333;
@@ -65,9 +78,12 @@
     font-weight: bold;
 }
 
-#adms-madnezz .tab-content.informacoes {
-    white-space: pre-line !important;
+#adms-madnezz .tab-content t {
+    border-bottom: 2px solid var(--cor-grupo);
+    padding: 0px 8px 0px 0px;
 }
+
+/* GRIDS */
 
 #adms-madnezz .gridded {
     display: grid;
@@ -86,6 +102,8 @@
     visibility: hidden;
 }
 
+/* TABELAS */
+
 #adms-madnezz .tab-content td {
     vertical-align: top;
     width: 30%;
@@ -100,10 +118,7 @@
     width: 100%;
 }
 
-#adms-madnezz .tab-content t {
-    border-bottom: 2px solid var(--cor-grupo);
-    padding: 0px 8px 0px 0px;
-}
+/* CONTROLE DE RECURSOS */
 
 #adms-madnezz .controle-recurso {
     margin-top: -10px;
@@ -123,9 +138,7 @@
     margin-top: -10px;
 }
 
-/* =====================================
-   RESPONSIVIDADE
-===================================== */
+/* RESPONSIVO */
 
 @media (max-width: 1200px) {
     #adms-madnezz .tab-buttons {
