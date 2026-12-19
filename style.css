@@ -36,6 +36,12 @@
     display: block;
 }
 
+#adms-madnezz .tab-content[data-content^="magias"],
+#adms-madnezz .tab-content[data-content^="habilidades"],
+#adms-madnezz .tab-content[data-content^="inventario"] {
+    white-space: pre-line;
+}
+
 /* QUEBRAS DE LINHA NAS ABAS TEXTUAIS */
 
 #adms-madnezz .tab-content[data-content^="magias"],
