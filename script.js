@@ -190,9 +190,17 @@ function calcularRecursos() {
 
                 valor = calcularLancamento(item, 'PH');
 
-            } else if (tipoRecurso === 'niveis') {
+                       } else if (tipoRecurso === 'niveis') {
 
                 valor = calcularLancamento(item, 'nv', false);
+
+            } else if (
+                tipoRecurso === 'compras' ||
+                tipoRecurso === 'tratamentos' ||
+                tipoRecurso === 'oficiais'
+            ) {
+
+                valor = calcularLancamento(item, 'G');
 
             } else {
 
