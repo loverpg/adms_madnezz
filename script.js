@@ -115,3 +115,142 @@ function calcularLancamentoPA(item) {
 
     return 0;
 }
+
+/*CALCULO AUTOMÁRICO*/
+
+
+function calcularRecursos() {
+
+    document.querySelectorAll('.controle-recurso').forEach(recurso => {
+        console.log("Recurso encontrado:", recurso.dataset.categoria);
+        let disponivel = Number(recurso.dataset.inicial) || 0;
+        let gasto = 0;
+
+        recurso.querySelectorAll('.lancamento[data-valor]').forEach(item => {
+
+            const valor = Number(item.dataset.valor) || 0;
+
+            if (valor > 0) {
+                disponivel += valor;
+            } else {
+                gasto += Math.abs(valor);
+            }
+            // TOTAL GERAL DE OURO
+    let ouroDisponivel = 0;
+    let ouroGasto = 0;
+
+    document.querySelectorAll('.controle-recurso[data-categoria]').forEach(recurso => {
+        ouroDisponivel += Number(recurso.querySelector('[data-total="disponivel"]').textContent) || 0;
+        ouroGasto += Math.abs(Number(recurso.querySelector('[data-total="gasto"]').textContent)) || 0;
+    });
+
+    document.querySelector('[data-ouro-total="disponivel"]').textContent = ouroDisponivel;
+    document.querySelector('[data-ouro-total="gasto"]').textContent = ouroGasto > 0 ? -ouroGasto : 0;
+    document.querySelector('[data-ouro-total="saldo"]').textContent = ouroDisponivel - ouroGasto;
+        });
+
+        const saldo = disponivel - gasto;
+
+        recurso.querySelector('[data-total="disponivel"]').textContent = disponivel;
+        recurso.querySelector('[data-total="gasto"]').textContent = gasto > 0 ? -gasto : 0;
+
+        const saldoElemento = recurso.querySelector('[data-total="saldo"]');
+
+/* CÁLCULO AUTOMÁTICO */
+
+function calcularRecursos() {
+
+    document.querySelectorAll('.controle-recurso').forEach(recurso => {
+
+        let disponivel = Number(recurso.dataset.inicial) || 0;
+        let gasto = 0;
+
+        const tipoRecurso = (
+            recurso.dataset.recurso ||
+            recurso.dataset.categoria ||
+            ''
+        ).toLowerCase();
+
+        recurso.querySelectorAll('.lancamento').forEach(item => {
+
+            let valor = 0;
+
+            if (item.hasAttribute('data-valor')) {
+                valor = Number(item.dataset.valor) || 0;
+            } else if (tipoRecurso === 'pa') {
+                valor = calcularLancamentoPA(item);
+            } else {
+                return;
+            }
+
+            if (valor > 0) {
+                disponivel += valor;
+            } else {
+                gasto += Math.abs(valor);
+            }
+
+        });
+
+        const saldo = disponivel - gasto;
+
+        recurso.querySelector('[data-total="disponivel"]').textContent = disponivel;
+        recurso.querySelector('[data-total="gasto"]').textContent = gasto > 0 ? -gasto : 0;
+
+        const saldoElemento = recurso.querySelector('[data-total="saldo"]');
+
+        if (saldoElemento) {
+            saldoElemento.textContent = saldo;
+        }
+
+    });
+
+    // TOTAL GERAL DE OURO
+
+    let ouroDisponivel = 0;
+    let ouroGasto = 0;
+
+    document.querySelectorAll('.controle-recurso[data-categoria]').forEach(recurso => {
+
+        ouroDisponivel += Number(
+            recurso.querySelector('[data-total="disponivel"]')?.textContent
+        ) || 0;
+
+        ouroGasto += Math.abs(Number(
+            recurso.querySelector('[data-total="gasto"]')?.textContent
+        )) || 0;
+
+    });
+
+    const totalDisponivel = document.querySelector('[data-ouro-total="disponivel"]');
+    const totalGasto = document.querySelector('[data-ouro-total="gasto"]');
+    const totalSaldo = document.querySelector('[data-ouro-total="saldo"]');
+
+    if (totalDisponivel) totalDisponivel.textContent = ouroDisponivel;
+    if (totalGasto) totalGasto.textContent = ouroGasto > 0 ? -ouroGasto : 0;
+    if (totalSaldo) totalSaldo.textContent = ouroDisponivel - ouroGasto;
+
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', calcularRecursos);
+} else {
+    calcularRecursos();
+}
+
+setInterval(calcularRecursos, 1000);
+
+        if (saldoElemento) {
+            saldoElemento.textContent = saldo;
+        }
+
+    });
+
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', calcularRecursos);
+} else {
+    calcularRecursos();
+}
+
+setInterval(calcularRecursos, 1000);
