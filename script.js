@@ -68,7 +68,7 @@ function calcularLancamentoPA(item) {
     let encontrouValores = false;
 
     // Procura valores individuais a partir da terceira linha.
-    linhas.slice(2).forEach(linha => {
+    linhas.slice(1).forEach(linha => {
 
         const correspondencia = linha.match(/^\s*([+-]?\d+)\s*PA\b/i);
 
