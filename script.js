@@ -58,46 +58,65 @@ observerMadnezz.observe(document.body, {
 });
 
 
-/* CALCULO AUTOMATICO */
+/* CALCULO AUTOMATICO DE PA */
 
 function calcularLancamentoPA(item) {
 
     const linhas = item.textContent.trim().split(/\r?\n/);
 
     let total = 0;
+    let encontrouValores = false;
 
-    // Ignora a primeira linha (data e total)
-    // e a segunda linha (descrição).
+    // Procura valores individuais a partir da terceira linha.
     linhas.slice(2).forEach(linha => {
 
         const correspondencia = linha.match(/^\s*([+-]?\d+)\s*PA\b/i);
 
         if (correspondencia) {
             total += Number(correspondencia[1]);
+            encontrouValores = true;
         }
+
     });
 
-    // Atualiza o valor exibido no cabeçalho.
-    const primeiroTexto = Array.from(item.childNodes).find(
-        node => node.nodeType === Node.TEXT_NODE
-    );
+    // Se encontrou valores individuais, atualiza o cabeçalho.
+    if (encontrouValores) {
 
-    if (primeiroTexto) {
-        primeiroTexto.nodeValue = primeiroTexto.nodeValue.replace(
-            /^(\s*\d{2}\.\d{2}\.\d{2}\s*[—-]\s*)[+-]?\d+\s*PA\b/i,
-            (match, inicio) => {
-                const valorFormatado = total > 0
-                    ? `+${total} PA`
-                    : `${total} PA`;
-
-                return inicio + valorFormatado;
-            }
+        const primeiroTexto = Array.from(item.childNodes).find(
+            node => node.nodeType === Node.TEXT_NODE
         );
+
+        if (primeiroTexto) {
+            primeiroTexto.nodeValue = primeiroTexto.nodeValue.replace(
+                /^(\s*\d{2}\.\d{2}\.\d{2}\s*[—-]\s*)[+-]?\d+\s*PA\b/i,
+                (match, inicio) => {
+                    const valorFormatado = total > 0
+                        ? `+${total} PA`
+                        : `${total} PA`;
+
+                    return inicio + valorFormatado;
+                }
+            );
+        }
+
+        return total;
     }
 
-    return total;
+    // Se não existem valores individuais,
+    // reconhece o total informado na primeira linha.
+    const cabecalho = linhas[0].match(
+        /^\s*\d{2}\.\d{2}\.\d{2}\s*[—-]\s*([+-]?\d+)\s*PA\b/i
+    );
+
+    if (cabecalho) {
+        return Number(cabecalho[1]);
+    }
+
+    return 0;
 }
 
+
+/* CALCULO GERAL DOS RECURSOS */
 
 function calcularRecursos() {
 
@@ -117,7 +136,7 @@ function calcularRecursos() {
 
             } else if (recurso.dataset.recurso === 'pa') {
 
-                // Calcula automaticamente os novos lançamentos de PA.
+                // Calcula automaticamente os lançamentos de PA.
                 valor = calcularLancamentoPA(item);
 
             } else {
@@ -154,7 +173,7 @@ function calcularRecursos() {
     });
 
 
-    // TOTAL GERAL DE OURO
+    /* TOTAL GERAL DE OURO */
 
     let ouroDisponivel = 0;
     let ouroGasto = 0;
@@ -192,6 +211,8 @@ function calcularRecursos() {
 
 }
 
+
+/* INICIALIZACAO */
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', calcularRecursos);
